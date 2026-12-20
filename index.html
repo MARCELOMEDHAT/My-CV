@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ramadan Medhat — Artificial Intelligence Developer</title>
+  <meta name="description" content="Portfolio of Ramadan Medhat — Artificial Intelligence Developer. Machine Learning, Deep Learning and Intelligent Systems." />
+  <meta name="theme-color" content="#050508" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Vendor CSS -->
+  <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css" />
+
+  <!-- Project CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pre-frame">
+      <span class="pre-corner tl"></span><span class="pre-corner tr"></span>
+      <span class="pre-corner bl"></span><span class="pre-corner br"></span>
+    </div>
+    <div class="pre-center">
+      <div class="pre-logo"><span>RM</span></div>
+      <div class="pre-counter-row">
+        <span class="pre-label">INITIALIZING&nbsp;NEURAL&nbsp;CORE</span>
+        <span class="pre-counter" id="preCounter">000</span>
+      </div>
+      <div class="pre-track"><div class="pre-fill" id="preFill"></div></div>
+      <div class="pre-status" id="preStatus">BOOTING&nbsp;SYSTEM</div>
+    </div>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursorLabel">VIEW</span></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ============ SCROLL PROGRESS ============ -->
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-fill" id="scrollProgress"></div></div>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a href="#home" class="logo magnetic" data-cursor="link" aria-label="Ramadan Medhat — home">
+        <span class="logo-mark">RM</span><span class="logo-dot"></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <ul>
+          <li><a href="#home" class="nav-link is-active" data-section="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+          <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="nav-cta magnetic" data-cursor="link"><span>Let&rsquo;s Talk</span><i data-lucide="arrow-up-right"></i></a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile fullscreen menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mm-bg" aria-hidden="true"></div>
+    <nav class="mm-links" aria-label="Mobile"></nav>
+    <div class="mm-footer">
+      <p class="mm-note">// Transforming Data Into Intelligence</p>
+      <div class="mm-socials" id="mmSocials"></div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ 01 · HERO ============ -->
+    <section class="hero section" id="home">
+      <div class="orb orb-violet hero-orb-1" aria-hidden="true"></div>
+      <div class="orb orb-cyan hero-orb-2" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <canvas id="neural-canvas" class="neural-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-tag mono-reveal" id="heroTag"></p>
+          <h1 class="hero-name" id="heroName" aria-label="Ramadan Medhat"></h1>
+          <h2 class="hero-title" id="heroTitle"></h2>
+          <p class="hero-headline" id="heroHeadline"></p>
+          <p class="hero-desc" id="heroDesc"></p>
+          <div class="hero-actions" id="heroActions">
+            <a href="#projects" class="btn btn-primary magnetic" data-cursor="link">
+              <span>Explore My Work</span><i data-lucide="arrow-down-right"></i>
+            </a>
+            <a href="#" class="btn btn-ghost magnetic" id="cvBtn" data-cursor="link">
+              <i data-lucide="download"></i><span>Download CV</span>
+            </a>
+          </div>
+          <div class="hero-stats" id="heroStats"></div>
+        </div>
+      </div>
+
+      <div class="hero-hud" aria-hidden="true">
+        <span class="hud-left mono">AI&nbsp;//&nbsp;ML&nbsp;//&nbsp;INTELLIGENT&nbsp;SYSTEMS</span>
+        <span class="hud-right mono" id="hudCoords">30.0444° N&nbsp;·&nbsp;31.2357° E</span>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <span class="mono">SCROLL</span>
+        <span class="hero-scroll-line"><span></span></span>
+      </div>
+    </section>
+
+    <!-- Marquee strip -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- ============ 02 · ABOUT ============ -->
+    <section class="about section" id="about">
+      <div class="orb orb-blue about-orb" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head" data-head>
+          <p class="section-index mono" id="aboutIndex"></p>
+          <h2 class="section-title" id="aboutTitle"></h2>
+          <p class="section-sub" id="aboutSub"></p>
+        </header>
+        <div class="about-grid">
+          <div class="about-text" id="aboutText"></div>
+          <aside class="about-side" data-reveal>
+            <div class="about-visual">
+              <img src="assets/images/about-visual.png" alt="Abstract AI core — neural orb" loading="lazy" />
+              <div class="about-ring r1" aria-hidden="true"></div>
+              <div class="about-ring r2" aria-hidden="true"></div>
+              <div class="about-badge mono">AI&nbsp;CORE&nbsp;·&nbsp;ACTIVE</div>
+            </div>
+            <div class="about-card">
+              <ul class="info-list" id="aboutInfo"></ul>
+              <p class="about-note" id="aboutNote"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 · SKILLS ============ -->
+    <section class="skills section" id="skills">
+      <div class="orb orb-violet skills-orb" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head" data-head>
+          <p class="section-index mono" id="skillsIndex"></p>
+          <h2 class="section-title" id="skillsTitle"></h2>
+          <p class="section-sub" id="skillsSub"></p>
+        </header>
+        <div class="skills-filter" id="skillsFilter" role="tablist" aria-label="Skill categories"></div>
+        <div class="skills-grid" id="skillsGrid"></div>
+        <p class="skills-note mono" id="skillsNote"></p>
+      </div>
+    </section>
+
+    <!-- ============ 04 · PROJECTS ============ -->
+    <section class="projects section" id="projects">
+      <div class="orb orb-cyan projects-orb" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head" data-head>
+          <p class="section-index mono" id="projectsIndex"></p>
+          <h2 class="section-title" id="projectsTitle"></h2>
+          <p class="section-sub" id="projectsSub"></p>
+        </header>
+        <div class="projects-banner" id="projectsBanner"></div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · EXPERIENCE / TIMELINE ============ -->
+    <section class="experience section" id="experience">
+      <div class="container">
+        <header class="section-head" data-head>
+          <p class="section-index mono" id="expIndex"></p>
+          <h2 class="section-title" id="expTitle"></h2>
+          <p class="section-sub" id="expSub"></p>
+        </header>
+        <div class="timeline" id="timeline">
+          <div class="timeline-rail" aria-hidden="true"><div class="timeline-fill" id="timelineFill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · EDUCATION ============ -->
+    <section class="education section" id="education">
+      <div class="orb orb-violet edu-orb" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head" data-head>
+          <p class="section-index mono" id="eduIndex"></p>
+          <h2 class="section-title" id="eduTitle"></h2>
+          <p class="section-sub" id="eduSub"></p>
+        </header>
+        <div class="edu-grid" id="eduGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 07 · AI INTERESTS ============ -->
+    <section class="interests section" id="interests">
+      <div class="container">
+        <header class="section-head" data-head>
+          <p class="section-index mono" id="intIndex"></p>
+          <h2 class="section-title" id="intTitle"></h2>
+          <p class="section-sub" id="intSub"></p>
+        </header>
+        <div class="swiper interests-swiper" id="interestsSwiper">
+          <div class="swiper-wrapper" id="interestsWrapper"></div>
+          <div class="swiper-pagination" id="interestsPagination"></div>
+        </div>
+        <div class="interests-nav">
+          <button class="swiper-btn prev" id="intPrev" aria-label="Previous interest"><i data-lucide="arrow-left"></i></button>
+          <button class="swiper-btn next" id="intNext" aria-label="Next interest"><i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 · CONTACT ============ -->
+    <section class="contact section" id="contact">
+      <div class="orb orb-blue contact-orb" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head" data-head>
+          <p class="section-index mono" id="contactIndex"></p>
+        </header>
+        <h2 class="contact-title" id="contactTitle"></h2>
+        <p class="contact-sub" id="contactSub"></p>
+        <div class="contact-grid">
+          <div class="contact-left">
+            <div class="contact-channels" id="contactChannels"></div>
+            <div class="contact-honesty" id="contactHonesty"></div>
+          </div>
+          <div class="contact-right">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fName">Your Name</label>
+                  <input type="text" id="fName" name="name" placeholder="Full name" autocomplete="name" />
+                  <span class="field-error" data-error="name"></span>
+                </div>
+                <div class="field">
+                  <label for="fEmail">Your Email</label>
+                  <input type="email" id="fEmail" name="email" placeholder="name@example.com" autocomplete="email" />
+                  <span class="field-error" data-error="email"></span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="fSubject">Subject</label>
+                <input type="text" id="fSubject" name="subject" placeholder="What would you like to build?" />
+                <span class="field-error" data-error="subject"></span>
+              </div>
+              <div class="field">
+                <label for="fMessage">Message</label>
+                <textarea id="fMessage" name="message" rows="5" placeholder="Tell me about your project, idea or opportunity…"></textarea>
+                <span class="field-error" data-error="message"></span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-submit magnetic" data-cursor="link">
+                <span>Send Message</span><i data-lucide="send"></i>
+              </button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 09 · FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#home" class="logo magnetic" data-cursor="link"><span class="logo-mark">RM</span><span class="logo-dot"></span></a>
+        <p class="footer-name" id="footerName"></p>
+        <p class="footer-role mono" id="footerRole"></p>
+        <p class="footer-tag" id="footerTag"></p>
+      </div>
+      <div class="footer-mid">
+        <nav class="footer-nav" id="footerNav" aria-label="Footer"></nav>
+        <div class="footer-socials" id="footerSocials"></div>
+      </div>
+      <div class="footer-line" aria-hidden="true"></div>
+      <div class="footer-bottom">
+        <p id="footerCopy"></p>
+        <p class="mono" id="footerBuilt"></p>
+      </div>
+    </div>
+    <button class="to-top magnetic" id="toTop" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+  </footer>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>
