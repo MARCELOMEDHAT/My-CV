@@ -1,0 +1,135 @@
+/* ============================================================
+   responsive.css — Mobile · Tablet · Laptop · Desktop
+   Breakpoints: 1280 / 1024 / 900 / 768 / 560
+   ============================================================ */
+
+/* ---------- ≤ 1280px : compact laptop ---------- */
+@media (max-width: 1280px) {
+  .neural-canvas { width: 56%; right: -10%; opacity: 0.75; }
+}
+
+/* ---------- ≤ 1024px : tablet landscape / small laptop ---------- */
+@media (max-width: 1024px) {
+  :root { --nav-h: 66px; }
+
+  /* Nav collapses to burger */
+  .nav-links, .nav-cta { display: none; }
+  .nav-burger { display: block; }
+  .nav-inner { height: 60px; }
+
+  .neural-canvas { width: 74%; right: -18%; opacity: 0.55; }
+
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .about-grid { grid-template-columns: 1fr; }
+  .about-side { max-width: 520px; }
+
+  .edu-grid { grid-template-columns: 1fr; }
+
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-left { max-width: 560px; }
+
+  .hero-hud .hud-right { display: none; }
+}
+
+/* ---------- ≤ 900px : tablet portrait ---------- */
+@media (max-width: 900px) {
+  /* Timeline switches to single left rail */
+  .timeline-rail { left: 10px; transform: none; }
+  .tl-item,
+  .tl-item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 6px 0 34px 44px;
+  }
+  .tl-dot,
+  .tl-item:nth-child(even) .tl-dot { left: 1px; right: auto; top: 24px; }
+
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card.is-featured .project-media { aspect-ratio: 16 / 9; }
+
+  .interests-swiper { overflow: hidden !important; padding-bottom: 60px; }
+  .interest-card { min-height: 260px; }
+
+  .hero-scroll { bottom: 24px; }
+  .hero-hud { bottom: 90px; }
+  .hero-hud .hud-left { display: none; }
+  .hero { padding-bottom: 150px; }
+}
+
+/* ---------- ≤ 768px : large phones ---------- */
+@media (max-width: 768px) {
+  body { font-size: 15px; }
+
+  .hero {
+    min-height: 100svh;
+    padding-top: calc(var(--nav-h) + 46px);
+  }
+  .neural-canvas { width: 130%; right: -32%; top: auto; bottom: -6%; height: 62%; opacity: 0.5; }
+  .hero-grid-bg { background-size: 52px 52px; }
+
+  .hero-actions { gap: 12px; margin-bottom: 40px; }
+  .btn { padding: 14px 22px; font-size: 0.9rem; }
+  .hero-stats { gap: 18px 28px; }
+
+  .skills-grid { grid-template-columns: 1fr; }
+
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+
+  .marquee { transform: none; margin-block: 0; padding: 16px 0; }
+
+  .project-media, .project-card.is-featured .project-media { aspect-ratio: 16 / 10; }
+
+  .footer-mid { flex-direction: column; align-items: flex-start; }
+  .footer-bottom { flex-direction: column; }
+
+  .section-head { margin-bottom: 36px; }
+  .about-block p { font-size: 0.95rem; }
+}
+
+/* ---------- ≤ 560px : phones ---------- */
+@media (max-width: 560px) {
+  .container { padding-inline: 20px; }
+
+  .hero-name { font-size: clamp(2.4rem, 13vw, 3.4rem); }
+  .hero-title { letter-spacing: 0.1em; }
+  .hero-tag { font-size: 0.6rem; letter-spacing: 0.16em; padding: 8px 13px; }
+
+  .section-title { font-size: clamp(1.7rem, 7.5vw, 2.2rem); }
+  .contact-title { font-size: clamp(1.8rem, 9vw, 2.6rem); }
+
+  .project-fact { flex-direction: column; gap: 4px; }
+  .project-fact .pf-label { width: auto; padding-top: 0; }
+
+  .skill-card { padding: 22px; }
+  .edu-main { padding: 26px 22px; }
+  .edu-field { flex-direction: column; gap: 3px; }
+  .edu-field .ef-label { width: auto; }
+
+  .channel { padding: 15px 16px; }
+  .channel-value { font-size: 0.85rem; }
+
+  .tl-card { padding: 20px; }
+  .tl-period { margin-left: 0; width: 100%; }
+
+  .hero-stats { flex-direction: row; flex-wrap: wrap; }
+  .stat { min-width: 44%; }
+
+  .to-top { bottom: 18px; right: 18px; width: 46px; height: 46px; }
+
+  .interests-nav { gap: 10px; }
+  .swiper-btn { width: 46px; height: 46px; }
+}
+
+/* ---------- Touch devices: kill hover-heavy FX ---------- */
+@media (hover: none) {
+  .skill-card::after { display: none; }
+  .project-card:hover { transform: none; }
+  .about-visual:hover img { transform: none; }
+}
+
+/* ---------- Large desktop ≥ 1600px ---------- */
+@media (min-width: 1600px) {
+  :root { --container: 1360px; }
+  .hero-copy { max-width: 860px; }
+}
